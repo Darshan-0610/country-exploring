@@ -1,0 +1,61 @@
+<%- include('partials/header', { pageTitle: 'Compare', activePage: 'compare' }) %>
+
+<div class="compare-wrap">
+  <div class="eyebrow" style="padding:0;margin-bottom:2rem"><span>Compare Nations</span></div>
+
+  <form class="compare-form-box" action="/compare" method="GET">
+    <div class="cfi">
+      <label>Country A — ISO code (e.g. US, JP, IN)</label>
+      <input type="text" name="a" value="<%= a %>" placeholder="US" maxlength="3" />
+    </div>
+    <div class="cfi-vs">VS</div>
+    <div class="cfi">
+      <label>Country B — ISO code (e.g. CN, DE, BR)</label>
+      <input type="text" name="b" value="<%= b %>" placeholder="CN" maxlength="3" />
+    </div>
+    <button class="cfi-run" type="submit">Run Comparison</button>
+  </form>
+
+  <% if (error) { %><div class="alert alert-err"><%= error %></div><% } %>
+
+  <% if (countryA && countryB) {
+    const popA = countryA.population || 0;
+    const popB = countryB.population || 0;
+    const areaA = countryA.area || 0;
+    const areaB = countryB.area || 0;
+  %>
+  <div class="compare-cols">
+    <div class="compare-nation">
+      <img src="<%= countryA.flags?.svg %>" alt="" />
+      <div class="compare-nation-body">
+        <h3 class="compare-nation-name"><%= countryA.name.common %></h3>
+        <div class="cmp-row"><span class="ck">Capital</span><span class="cv"><%= countryA.capital?.[0] || 'N/A' %></span></div>
+        <div class="cmp-row"><span class="ck">Population</span><span class="cv <%= popA > popB ? 'win' : '' %>"><%= popA.toLocaleString() %></span></div>
+        <div class="cmp-row"><span class="ck">Area km²</span><span class="cv <%= areaA > areaB ? 'win' : '' %>"><%= areaA.toLocaleString() %></span></div>
+        <div class="cmp-row"><span class="ck">Region</span><span class="cv"><%= countryA.region %></span></div>
+        <div class="cmp-row"><span class="ck">Languages</span><span class="cv"><%= countryA.languages ? Object.values(countryA.languages).slice(0,2).join(', ') : 'N/A' %></span></div>
+        <div class="cmp-row"><span class="ck">UN Member</span><span class="cv"><%= countryA.unMember ? 'Yes' : 'No' %></span></div>
+      </div>
+    </div>
+    <div class="compare-vs-bar">VS</div>
+    <div class="compare-nation">
+      <img src="<%= countryB.flags?.svg %>" alt="" />
+      <div class="compare-nation-body">
+        <h3 class="compare-nation-name"><%= countryB.name.common %></h3>
+        <div class="cmp-row"><span class="ck">Capital</span><span class="cv"><%= countryB.capital?.[0] || 'N/A' %></span></div>
+        <div class="cmp-row"><span class="ck">Population</span><span class="cv <%= popB > popA ? 'win' : '' %>"><%= popB.toLocaleString() %></span></div>
+        <div class="cmp-row"><span class="ck">Area km²</span><span class="cv <%= areaB > areaA ? 'win' : '' %>"><%= areaB.toLocaleString() %></span></div>
+        <div class="cmp-row"><span class="ck">Region</span><span class="cv"><%= countryB.region %></span></div>
+        <div class="cmp-row"><span class="ck">Languages</span><span class="cv"><%= countryB.languages ? Object.values(countryB.languages).slice(0,2).join(', ') : 'N/A' %></span></div>
+        <div class="cmp-row"><span class="ck">UN Member</span><span class="cv"><%= countryB.unMember ? 'Yes' : 'No' %></span></div>
+      </div>
+    </div>
+  </div>
+  <% } %>
+
+  <% if (!countryA && !countryB && !error) { %>
+    <div class="alert alert-info">Enter two ISO country codes to compare. Gold value = larger of the two.</div>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>

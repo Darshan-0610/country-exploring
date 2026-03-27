@@ -1,0 +1,102 @@
+<%- include('partials/header', { pageTitle: name }) %>
+
+<div class="detail-banner">
+  <div class="banner-bg"><img src="<%= flag %>" alt="" aria-hidden="true" /></div>
+  <div class="banner-inner">
+    <div class="flag-3d"><img src="<%= flag %>" alt="<%= flagAlt %>" /></div>
+    <div>
+      <div class="detail-bc">
+        <a href="/">Atlas</a> <span>›</span>
+        <span><%= region %></span> <span>›</span>
+        <span><%= cca2 %></span>
+      </div>
+      <h1 class="detail-name"><%= name %></h1>
+      <p class="detail-official"><%= officialName %></p>
+      <div class="kpi-strip">
+        <div class="kpi"><span class="kpi-label">Capital</span><span class="kpi-value"><%= capital %></span></div>
+        <div class="kpi"><span class="kpi-label">Region</span><span class="kpi-value"><%= region %></span></div>
+        <div class="kpi"><span class="kpi-label">Population</span><span class="kpi-value"><%= population %></span></div>
+        <div class="kpi"><span class="kpi-label">Area km²</span><span class="kpi-value"><%= area %></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panels">
+
+  <!-- Geography -->
+  <div class="panel">
+    <h2 class="panel-head">🗺 Geography</h2>
+    <div class="prow"><span class="prow-key">Subregion</span><span class="prow-val"><%= subregion %></span></div>
+    <div class="prow"><span class="prow-key">Continents</span><span class="prow-val"><%= continents.join(', ') || 'N/A' %></span></div>
+    <div class="prow"><span class="prow-key">Area</span><span class="prow-val"><%= area %> km²</span></div>
+    <% if (latlng.length === 2) { %>
+    <div class="prow"><span class="prow-key">Coordinates</span><span class="prow-val lit"><%= latlng[0].toFixed(2) %>°, <%= latlng[1].toFixed(2) %>°</span></div>
+    <% } %>
+    <% if (maps) { %>
+      <a class="map-cta" href="<%= maps %>" target="_blank" rel="noopener">📍 Open in Google Maps</a>
+    <% } %>
+  </div>
+
+  <!-- Demographics -->
+  <div class="panel">
+    <h2 class="panel-head">👥 Demographics</h2>
+    <div class="prow"><span class="prow-key">Population</span><span class="prow-val lit"><%= population %></span></div>
+    <div class="pop-bar-bg"><div class="pop-bar-fg" data-pct="<%= popPercent %>"></div></div>
+    <p class="pop-note">~<%= popPercent %>% of world population</p>
+    <div class="prow" style="margin-top:1rem">
+      <span class="prow-key">Languages</span>
+      <span class="prow-val"><div class="tags"><% languages.forEach(l => { %><span class="tag"><%= l %></span><% }) %></div></span>
+    </div>
+    <div class="prow"><span class="prow-key">Start of week</span><span class="prow-val"><%= startOfWeek %></span></div>
+  </div>
+
+  <!-- Economy -->
+  <div class="panel">
+    <h2 class="panel-head">💱 Economy &amp; Identity</h2>
+    <div class="prow">
+      <span class="prow-key">Currencies</span>
+      <span class="prow-val"><div class="tags"><% currencies.forEach(c => { %><span class="tag"><%= c %></span><% }) %></div></span>
+    </div>
+    <div class="prow"><span class="prow-key">Calling code</span><span class="prow-val lit"><%= callingCodes.slice(0,3).join(', ') %></span></div>
+    <div class="prow">
+      <span class="prow-key">Timezones</span>
+      <span class="prow-val"><div class="tags"><% timezones.slice(0,5).forEach(t => { %><span class="tag"><%= t %></span><% }) %><% if (timezones.length > 5) { %><span class="tag">+<%= timezones.length - 5 %></span><% } %></div></span>
+    </div>
+    <div class="prow"><span class="prow-key">Drives on</span><span class="prow-val"><%= carSide %> side</span></div>
+    <% if (carSigns.length) { %><div class="prow"><span class="prow-key">Car code</span><span class="prow-val lit"><%= carSigns.join(', ') %></span></div><% } %>
+    <div class="prow"><span class="prow-key">UN Member</span><span class="prow-val"><% if(unMember){ %><span class="badge-yes">Yes</span><% } else { %><span class="badge-no">No</span><% } %></span></div>
+    <div class="prow"><span class="prow-key">Independent</span><span class="prow-val"><% if(independent === true){ %><span class="badge-yes">Yes</span><% } else if(independent === false){ %><span class="badge-no">No</span><% } else { %>N/A<% } %></span></div>
+  </div>
+
+  <!-- Coat of arms -->
+  <% if (coat) { %>
+  <div class="panel">
+    <h2 class="panel-head">⚜ Coat of Arms</h2>
+    <div class="coat-box"><img class="coat-img" src="<%= coat %>" alt="Coat of arms of <%= name %>" /></div>
+  </div>
+  <% } %>
+
+  <!-- Neighbors -->
+  <% if (neighbors.length > 0) { %>
+  <div class="panel" style="grid-column: 1 / -1">
+    <h2 class="panel-head">🔗 Neighboring Countries (<%= neighbors.length %>)</h2>
+    <div class="nbr-grid">
+      <% neighbors.forEach(n => { %>
+        <a href="/country/<%= n.cca2 %>" class="nbr">
+          <img src="<%= n.flags?.svg || n.flags?.png %>" alt="<%= n.name.common %>" loading="lazy" />
+          <span><%= n.name.common %></span>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+  <% } else { %>
+  <div class="panel">
+    <h2 class="panel-head">🏝 Borders</h2>
+    <p style="color:var(--dust);font-size:0.88rem;line-height:1.6">This country has no land borders — it is an island nation or surrounded entirely by water.</p>
+  </div>
+  <% } %>
+
+</div>
+
+<%- include('partials/footer') %>

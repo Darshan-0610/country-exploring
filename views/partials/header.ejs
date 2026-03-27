@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle + ' · ' : '' %>ATLAS</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23E8A045'/></svg>" />
+</head>
+<body>
+
+<!-- Three.js Earth canvas (behind everything) -->
+<canvas id="earth-canvas"></canvas>
+
+<div class="page-wrap">
+  <nav>
+    <a href="/" class="nav-brand">
+      <div class="nav-orb"></div>
+      <span class="nav-name">Atlas</span>
+    </a>
+    <ul>
+      <li><a href="/" class="<%= typeof activePage !== 'undefined' && activePage === 'home' ? 'active' : '' %>">Explore</a></li>
+      <li><a href="/random">Random</a></li>
+      <li><a href="/compare" class="<%= typeof activePage !== 'undefined' && activePage === 'compare' ? 'active' : '' %>">Compare</a></li>
+    </ul>
+  </nav>

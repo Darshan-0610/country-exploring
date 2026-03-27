@@ -1,0 +1,10 @@
+<%- include('partials/header', { pageTitle: 'Error' }) %>
+
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:65vh;padding:2rem;text-align:center;">
+  <p style="font-family:'Space Mono',monospace;color:var(--amber);font-size:0.7rem;letter-spacing:0.3em;margin-bottom:1rem;text-transform:uppercase;">Signal Lost</p>
+  <h1 style="font-family:'Syne',sans-serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:800;letter-spacing:-0.03em;margin-bottom:1rem;">404</h1>
+  <p style="color:var(--dust);max-width:380px;margin-bottom:2.5rem;font-size:0.95rem;"><%= message %></p>
+  <a href="/" style="display:inline-flex;align-items:center;gap:8px;padding:11px 28px;background:var(--amber);border-radius:3px;color:#1a0e00;text-decoration:none;font-family:'Syne',sans-serif;font-size:0.8rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;transition:background 0.3s;">← Return to Base</a>
+</div>
+
+<%- include('partials/footer') %>

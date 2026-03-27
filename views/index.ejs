@@ -1,0 +1,83 @@
+<%- include('partials/header', { activePage: 'home' }) %>
+
+<section class="hero">
+  <p class="hero-tag">[ REST Countries · v3.1 · Live Data ]</p>
+  <h1 class="hero-h1">
+    <span>Explore the</span>
+    <em>World's Nations</em>
+  </h1>
+  <p class="hero-sub">Search any country to reveal its capital, population, region, flag, neighbors, currencies &amp; more — all live from the REST Countries API.</p>
+
+  <div class="search-block">
+    <form class="search-shell" action="/" method="GET">
+      <input type="text" name="q" placeholder="Country name… (press / to focus)" value="<%= query %>" autocomplete="off" spellcheck="false" />
+      <button type="submit">Scan</button>
+    </form>
+    <div class="search-pills">
+      <% ['Japan','Brazil','Nigeria','Iceland','Vietnam','Egypt','Canada','Germany'].forEach(c => { %>
+        <a class="pill" data-fill="<%= c %>" href="/?q=<%= c %>"><%= c %></a>
+      <% }) %>
+    </div>
+  </div>
+
+  <div class="cta-row">
+    <a class="btn-g a" href="/random">⟳ &nbsp;Random Country</a>
+    <a class="btn-g v" href="/compare">⇄ &nbsp;Compare Nations</a>
+  </div>
+</section>
+
+<% if (error) { %>
+  <div class="alert alert-err"><%= error %></div>
+<% } %>
+
+<% if (query && results.length > 0) { %>
+  <div class="results-meta">Found <strong><%= results.length %></strong> result<%= results.length !== 1 ? 's' : '' %> for "<strong><%= query %></strong>"</div>
+  <div class="grid appear">
+    <% results.forEach(c => { %>
+      <div class="card-outer">
+        <a href="/country/<%= c.cca2 %>" class="c-card">
+          <span class="card-code"><%= c.cca2 %></span>
+          <div class="flag-wrap">
+            <img src="<%= c.flags?.svg || c.flags?.png %>" alt="Flag of <%= c.name.common %>" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-name"><%= c.name.common %></h3>
+            <div class="card-stats">
+              <div class="stat-row"><span class="stat-key">Capital</span><span class="stat-val"><%= c.capital?.[0] || 'N/A' %></span></div>
+              <div class="stat-row"><span class="stat-key">Region</span><span class="stat-val"><%= c.region %></span></div>
+              <div class="stat-row"><span class="stat-key">Population</span><span class="stat-val"><%= c.population?.toLocaleString() || 'N/A' %></span></div>
+            </div>
+          </div>
+        </a>
+      </div>
+    <% }) %>
+  </div>
+
+<% } else if (query && results.length === 0 && !error) { %>
+  <div class="alert alert-info">No results — try a different spelling or pick a suggestion above.</div>
+
+<% } else if (!query) { %>
+  <div class="eyebrow"><span>Featured Nations</span></div>
+  <div class="grid appear">
+    <% featured.forEach(c => { %>
+      <div class="card-outer">
+        <a href="/country/<%= c.cca2 %>" class="c-card">
+          <span class="card-code"><%= c.cca2 %></span>
+          <div class="flag-wrap">
+            <img src="<%= c.flags?.svg || c.flags?.png %>" alt="Flag of <%= c.name.common %>" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-name"><%= c.name.common %></h3>
+            <div class="card-stats">
+              <div class="stat-row"><span class="stat-key">Capital</span><span class="stat-val"><%= c.capital?.[0] || 'N/A' %></span></div>
+              <div class="stat-row"><span class="stat-key">Region</span><span class="stat-val"><%= c.region %></span></div>
+              <div class="stat-row"><span class="stat-key">Population</span><span class="stat-val"><%= c.population?.toLocaleString() || 'N/A' %></span></div>
+            </div>
+          </div>
+        </a>
+      </div>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>
